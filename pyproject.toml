@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valtik-combolist-check"
+version = "0.1.0"
+description = "Check whether an email or domain appears in locally-held combolist credential-stuffing dumps (Bloom filter + SQLite index)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Valtik Studios", email = "ops@valtikstudios.com" }
+]
+keywords = [
+    "combolist",
+    "credential-stuffing",
+    "breach",
+    "pentest",
+    "bloom-filter",
+    "dark-web",
+    "exposure",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pybloom-live>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+combolist-check = "valtik_combolist_check.cli:main"
+valtik-combolist-check = "valtik_combolist_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TreRB/combolist-check"
+Repository = "https://github.com/TreRB/combolist-check"
+Issues = "https://github.com/TreRB/combolist-check/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

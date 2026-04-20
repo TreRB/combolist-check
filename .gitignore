@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Corpus / data — NEVER commit
+*.bloom
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Combolist source files — NEVER commit, EXCEPT the tiny synthetic fixtures
+*.txt
+*.csv
+*.tsv
+*.log
+*.gz
+*.zip
+*.7z
+*.rar
+!tests/fixtures/synthetic/*.txt
+!tests/fixtures/synthetic/*.csv
+!tests/fixtures/synthetic/*.tsv
+
+# OS
+.DS_Store
+Thumbs.db
